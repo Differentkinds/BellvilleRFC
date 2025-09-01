@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Bellville RFC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+  
+  <header class="navbar">
+    <div class="container wrap">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <button class="menu-btn">Menu</button>
+      <nav class="nav">
+        <a data-nav="home" href="index.html">Home</a>
+        <a data-nav="about" href="about.html">About</a>
+        <a data-nav="teams" href="teams.html">Teams</a>
+        <a data-nav="fixtures" href="fixtures.html">Fixtures</a>
+        <a data-nav="gallery" href="gallery.html">Gallery</a>
+        <a data-nav="sponsors" href="sponsors.html">Sponsors</a>
+        <a data-nav="contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="height:46vh;min-height:360px">
+    <div class="inner container">
+      <div class="tagline">GET IN TOUCH</div>
+      <h1>Contact the Club</h1>
+      <p>Training times • Trials • Sponsorship • Media</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container grid cols-2" style="align-items:start">
+        <div>
+          <h2>Send a Message</h2>
+          <form class="form" name="contact" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="contact">
+            <input class="input" required name="name" placeholder="Your Name">
+            <input class="input" required name="email" type="email" placeholder="Email">
+            <textarea class="input" rows="6" name="message" placeholder="Your Message"></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <p class="sub">Prefer WhatsApp? Click the green button at the bottom-right.</p>
+        </div>
+        <div>
+          <h2>Where We Play</h2>
+          <iframe class="map" loading="lazy"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d"
+            title="Bellville RFC Location"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <small>© <span id="y"></span> Bellville Rugby Football Club • “Strength • Honour • Unity”</small>
+    </div>
+    <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/27700000000" target="_blank" rel="noopener">WhatsApp the Club</a>
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+
+</body>
+</html>

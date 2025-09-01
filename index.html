@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bellville RFC — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-page="home">
+  
+  <header class="navbar">
+    <div class="container wrap">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <button class="menu-btn">Menu</button>
+      <nav class="nav">
+        <a data-nav="home" href="index.html">Home</a>
+        <a data-nav="about" href="about.html">About</a>
+        <a data-nav="teams" href="teams.html">Teams</a>
+        <a data-nav="fixtures" href="fixtures.html">Fixtures</a>
+        <a data-nav="gallery" href="gallery.html">Gallery</a>
+        <a data-nav="sponsors" href="sponsors.html">Sponsors</a>
+        <a data-nav="contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner container">
+      <div class="tagline">WELCOME TO</div>
+      <h1>BELLVILLE RFC</h1>
+      <p><em>House of Pain</em></p>
+      <a class="cta" href="fixtures.html">See Fixtures</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h2>From Bellville, For Bellville</h2>
+        <p class="sub">Community. Hard work. Heart. We play for the people, the badge, and each other.</p>
+        <div class="grid cols-3">
+          <article class="card"><div class="pad">
+            <span class="badge">Our Teams</span>
+            <h3>First • Second • Third • U20</h3>
+            <p class="meta">Four squads competing across the Cape. Talent pipeline from U20 to First XV.</p>
+          </div></article>
+          <article class="card"><div class="pad">
+            <span class="badge">Matchday</span>
+            <h3>Home Advantage</h3>
+            <p class="meta">Join us for loud stands, local food, and real rugby atmosphere.</p>
+          </div></article>
+          <article class="card"><div class="pad">
+            <span class="badge">Join</span>
+            <h3>New Players Welcome</h3>
+            <p class="meta">Train with us. Push yourself. Become part of the family.</p>
+          </div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <small>© <span id="y"></span> Bellville Rugby Football Club • “Strength • Honour • Unity”</small>
+    </div>
+    <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/27700000000" target="_blank" rel="noopener">WhatsApp the Club</a>
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+
+</body>
+</html>

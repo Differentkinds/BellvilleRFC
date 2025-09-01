@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams — Bellville RFC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="teams">
+
+  <header class="navbar">
+    <div class="container wrap">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="teams.html" class="active">Teams</a>
+        <a href="fixtures.html">Fixtures</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="sponsors.html">Sponsors</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="inner container">
+      <div class="tagline">MEET THE SQUAD</div>
+      <h1>Bellville RFC Teams</h1>
+      <p>Click on a player to view their profile.</p>
+    </div>
+  </section>
+
+  <main>
+    <!-- Teams Sections -->
+    <section class="section">
+      <div class="container">
+        <h2>First Team</h2>
+        <div id="first-team" class="grid cols-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Second Team</h2>
+        <div id="second-team" class="grid cols-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Third Team</h2>
+        <div id="third-team" class="grid cols-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Under 20</h2>
+        <div id="under20-team" class="grid cols-4"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Women’s Team</h2>
+        <div id="womens-team" class="grid cols-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Player Profile Modal -->
+  <div id="player-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="player-info"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="brand"><span class="dot"></span> Bellville RFC</div>
+      <small>© <span id="y"></span> Bellville Rugby Football Club • “Strength • Honour • Unity”</small>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  <a class="whatsapp" href="https://wa.me/27700000000" target="_blank">WhatsApp the Club</a>
+
+  <script>
+    // Generate placeholder data for all 115 players
+    const players = {};
+    const teams = {
+      "first-team": "First Team",
+      "second-team": "Second Team",
+      "third-team": "Third Team",
+      "under20-team": "Under 20",
+      "womens-team": "Women’s Team"
+    };
+
+    let idCounter = 1;
+    Object.keys(teams).forEach(teamId => {
+      for (let i = 1; i <= 23; i++) {
+        const pid = `player${idCounter}`;
+        players[pid] = {
+          name: `${teams[teamId]} Player ${i}`,
+          dob: "1 Jan 2000 (25)", // placeholder
+          nationality: "South African",
+          position: i <= 15 ? `Starter #${i}` : `Bench #${i}`,
+          foot: i % 2 === 0 ? "Right" : "Left",
+          shirt: i,
+          joined: "2020",
+          contract: "2025",
+          market: "R1.0M",
+          history: `${teams[teamId]} Academy → Bellville RFC`
+        };
+        // Create card
+        const card = document.createElement("div");
+        card.classList.add("player-card");
+        card.dataset.player = pid;
+        card.innerHTML = `
+          <img src="images/player${i % 6 + 1}.jpg" alt="${players[pid].name}">
+          <h3>${players[pid].name}</h3>
+          <p>${players[pid].position}</p>
+        `;
+        document.getElementById(teamId).appendChild(card);
+        idCounter++;
+      }
+    });
+
+    // Modal handling
+    const modal = document.getElementById("player-modal");
+    const closeBtn = document.querySelector(".close");
+    const playerInfo = document.getElementById("player-info");
+
+    document.addEventListener("click", e => {
+      if (e.target.closest(".player-card")) {
+        const pid = e.target.closest(".player-card").dataset.player;
+        const data = players[pid];
+        playerInfo.innerHTML = `
+          <h2>${data.name}</h2>
+          <p><strong>Date of Birth / Age:</strong> ${data.dob}</p>
+          <p><strong>Nationality:</strong> ${data.nationality}</p>
+          <p><strong>Position:</strong> ${data.position}</p>
+          <p><strong>Preferred Foot:</strong> ${data.foot}</p>
+          <p><strong>Shirt Number:</strong> ${data.shirt}</p>
+          <p><strong>Joined:</strong> ${data.joined}</p>
+          <p><strong>Contract Expiry:</strong> ${data.contract}</p>
+          <p><strong>Market Value:</strong> ${data.market}</p>
+          <p><strong>Transfer History:</strong> ${data.history}</p>
+        `;
+        modal.style.display = "flex";
+      }
+    });
+
+    closeBtn.addEventListener("click", () => modal.style.display = "none");
+    window.addEventListener("click", e => { if(e.target === modal) modal.style.display = "none"; });
+  </script>
+
+</body>
+</html>
